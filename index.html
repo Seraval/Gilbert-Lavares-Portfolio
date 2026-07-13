@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gilbert Lavares — Full Stack Developer</title>
+<!--
+  ============================================================
+  EDIT THE SPOTS MARKED WITH  <<EDIT>>  BELOW
+  (name, bio, projects, links). Your photo = profile.jpg
+  ============================================================
+-->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #f0efe8;
+    --accent: #3d5afe;
+    --accent-soft: #e8ecff;
+    --muted: #6b6e7b;
+    --border: #d4d3cc;
+    --terminal: #1b1e2b;
+    --terminal-green: #7ee787;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(240,239,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 500;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav a {
+    text-decoration: none; color: var(--muted);
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+  .nav-toggle {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    font-size: 22px; line-height: 1; color: var(--ink);
+    padding: 4px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px; align-items: center;
+    padding: 120px 48px 80px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-content { max-width: 640px; }
+  .hero-photo { display: flex; justify-content: center; }
+  .hero-photo img {
+    width: 100%; max-width: 400px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover; object-position: center 15%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(15,17,23,0.22);
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--accent);
+    margin-bottom: 16px; letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+  }
+  .hero h1 .line-accent {
+    display: inline;
+    background: linear-gradient(135deg, var(--accent), #7c4dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 18px; color: var(--muted);
+    max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    background: var(--ink); color: var(--paper);
+    border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,17,23,0.15); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* TERMINAL SIGNATURE */
+  .terminal {
+    margin-top: 56px;
+    background: var(--terminal);
+    border-radius: 10px;
+    padding: 0;
+    max-width: 520px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(15,17,23,0.18);
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.05);
+  }
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot:nth-child(1) { background: #ff5f57; }
+  .terminal-dot:nth-child(2) { background: #febc2e; }
+  .terminal-dot:nth-child(3) { background: #28c840; }
+  .terminal-body {
+    padding: 16px 20px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: #c9d1d9; line-height: 1.8;
+  }
+  .terminal-body .prompt { color: var(--terminal-green); }
+  .terminal-body .flag { color: #79c0ff; }
+  .terminal-body .str { color: #a5d6ff; }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700; letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  /* TECH */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .tech-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .tech-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .tech-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .tech-card p { font-size: 14px; color: var(--muted); }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pill {
+    padding: 4px 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    border-radius: 4px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(15,17,23,0.08); }
+  .project-img {
+    height: 200px;
+    overflow: hidden;
+    background: #eceae1;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-img img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: left top;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover .project-img img { transform: scale(1.04); }
+  .project-body { padding: 24px; }
+  .project-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .project-body p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .project-links { display: flex; gap: 16px; }
+  .project-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; font-weight: 500;
+  }
+  .project-links a:hover { text-decoration: underline; }
+
+  /* ABOUT */
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about-text p { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 32px;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 100px 48px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .contact-section p { font-size: 17px; color: var(--muted); margin-bottom: 36px; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    nav ul { gap: 20px; }
+    .hero, section, .contact-section { padding-left: 24px; padding-right: 24px; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 100px; }
+    .hero-photo { order: -1; }
+    .hero-photo img { max-width: 260px; }
+    .about-content { grid-template-columns: 1fr; gap: 32px; }
+    .about-photo { max-width: 300px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .nav-toggle { display: block; }
+    nav ul {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: rgba(240,239,232,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 4px 24px 12px;
+    }
+    nav ul.open { display: flex; }
+    nav li { border-top: 1px solid var(--border); }
+    nav li:first-child { border-top: none; }
+    nav a { display: block; padding: 14px 0; font-size: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- <<EDIT>> logo -->
+  <div class="logo">gilbert<span>.</span>dev</div>
+  <ul id="nav-menu">
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"
+          onclick="var m=document.getElementById('nav-menu');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰';">☰</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">// full stack developer</div>
+    <!-- <<EDIT>> headline & name -->
+    <h1>Hi, I'm<br><span class="line-accent">Gilbert Lavares.</span></h1>
+    <p>I build things for the web — shipping clean, performant products with Laravel &amp; Vue, from database schema to Docker deploy and every pixel in between.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View work ↓</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot"></div>
+        <div class="terminal-dot"></div>
+        <div class="terminal-dot"></div>
+      </div>
+      <div class="terminal-body">
+        <span class="prompt">~</span> php artisan serve <span class="flag">--host</span> <span class="str">"0.0.0.0"</span><br>
+        <span class="prompt">~</span> docker compose up <span class="flag">-d</span><br>
+        <span class="prompt">~</span> git push origin main<br>
+        <span class="prompt">~</span> echo <span class="str">"deployed ✓"</span><br>
+      </div>
+    </div>
+  </div>
+
+  <!-- your photo (rotated upright, optimized) -->
+  <div class="hero-photo">
+    <img src="profile.jpg" alt="Gilbert Lavares">
+  </div>
+</div>
+
+<section id="stack">
+  <div class="section-label">// stack</div>
+  <h2>Technologies I work with</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h3>Frontend</h3>
+      <p>Building responsive, accessible interfaces with Vue and modern tooling.</p>
+      <div class="tech-pills">
+        <span class="pill">Vue.js</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">Inertia.js</span>
+        <span class="pill">Tailwind</span>
+        <span class="pill">Blade</span>
+      </div>
+    </div>
+    <div class="tech-card">
+      <h3>Backend</h3>
+      <p>Designing APIs, services, and data layers with Laravel &amp; PHP that scale without drama.</p>
+      <div class="tech-pills">
+        <span class="pill">Laravel</span>
+        <span class="pill">PHP</span>
+        <span class="pill">REST APIs</span>
+        <span class="pill">Eloquent</span>
+        <span class="pill">Livewire</span>
+      </div>
+    </div>
+    <div class="tech-card">
+      <h3>Data &amp; Infra</h3>
+      <p>Databases, containers, and version control to keep everything running smoothly.</p>
+      <div class="tech-pills">
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Git</span>
+        <span class="pill">Linux</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">// projects</div>
+  <h2>Selected work</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img"><img src="proj-wms.jpg" alt="WarePower WMS — organization settings screen" loading="lazy"></div>
+      <div class="project-body">
+        <h3>WarePower WMS</h3>
+        <p>Multi-client cold storage warehouse management system — inbound (ASN), quality control, outbound, pick lists with FEFO picking, expiry alert windows, roles &amp; activity logs, and a mobile checker app. Multi-tenant and Docker-containerized.</p>
+        <div class="tech-pills" style="margin-bottom:14px">
+          <span class="pill">Laravel 12</span><span class="pill">Vue 3</span><span class="pill">PostgreSQL</span><span class="pill">Docker</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Seraval" target="_blank" rel="noopener">Source code →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img"><img src="proj-erp.jpg" alt="WarePower ERP — dashboard with revenue and receivables" loading="lazy"></div>
+      <div class="project-body">
+        <h3>WarePower ERP</h3>
+        <p>A multi-tenant ERP for a marketing &amp; distribution business, covering the full quote-to-cash workflow — quotations, invoices, payments, suppliers, deliveries, returns, low-stock alerts, and revenue &amp; receivables dashboards.</p>
+        <div class="tech-pills" style="margin-bottom:14px">
+          <span class="pill">Laravel 12</span><span class="pill">Vue 3</span><span class="pill">TypeScript</span><span class="pill">Chart.js</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Seraval" target="_blank" rel="noopener">Source code →</a>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-img"><img src="proj-linkvue.jpg" alt="LinkVue Digital Media Systems website" loading="lazy"></div>
+      <div class="project-body">
+        <h3>LinkVue</h3>
+        <p>A live corporate website for LinkVue Digital Media Systems (Australia) — patient entertainment systems, healthcare solutions, and proprietary services, with online appointment booking and outreach program pages.</p>
+        <div class="tech-pills" style="margin-bottom:14px">
+          <span class="pill">Vue</span><span class="pill">Laravel</span><span class="pill">MySQL</span>
+        </div>
+        <div class="project-links">
+          <a href="https://linkvue.com.au/" target="_blank" rel="noopener">Visit site →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">// about</div>
+  <h2>A bit about me</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <!-- <<EDIT>> your bio -->
+      <p>I'm a full stack developer who enjoys working across the entire product — from database design and API architecture to polished user interfaces. My comfort zone is the <strong>Laravel + Vue</strong> stack, backed by solid relational databases and reproducible Docker environments.</p>
+      <p>I care about clean code, sensible architecture, and shipping features that actually solve problems for real users. When I'm not coding, I'm exploring new tools and digging into system design.</p>
+    </div>
+    <div>
+      <div class="stats-row">
+        <!-- <<EDIT>> your stats -->
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div>
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Cups of coffee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="section-label">// contact</div>
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:16px;">Let's work together</h2>
+  <p>Have a project in mind or just want to connect? I'm always open to interesting conversations and new opportunities.</p>
+  <div class="contact-links">
+    <a href="mailto:gilbertlavares5@gmail.com" class="btn-primary">gilbertlavares5@gmail.com</a>
+    <a href="https://github.com/Seraval" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+    <a href="https://www.linkedin.com/in/gilbert-lavares-379135264/" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  <!-- <<EDIT>> name -->
+  <p>© 2026 Gilbert Lavares. Built with care.</p>
+</footer>
+
+<script>
+  // Close the mobile menu after tapping a link
+  document.querySelectorAll('#nav-menu a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var menu = document.getElementById('nav-menu');
+      var btn = document.querySelector('.nav-toggle');
+      menu.classList.remove('open');
+      if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }
+    });
+  });
+</script>
+
+</body>
+</html>
